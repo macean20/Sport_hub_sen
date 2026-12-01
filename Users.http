@@ -251,6 +251,18 @@ GET {{baseUrl}}/api/disponibilites/terrain/{{terrainId}}/disponibles
 
 ###
 
+### CHANGER STATUT DISPONIBILITÉ (gestionnaire) → DISPONIBLE ou RESERVE
+PATCH {{baseUrl}}/api/disponibilites/{{disponibiliteId}}/statut?statut=RESERVE
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
+### CHANGER STATUT DISPONIBILITÉ → DISPONIBLE
+PATCH {{baseUrl}}/api/disponibilites/{{disponibiliteId}}/statut?statut=DISPONIBLE
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
 
 ###############################################################
 # 5. RÉSERVATIONS TERRAIN

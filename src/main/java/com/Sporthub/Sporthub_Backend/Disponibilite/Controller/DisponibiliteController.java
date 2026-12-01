@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import com.Sporthub.Sporthub_Backend.Disponibilite.Data.Enum.StatutDisponibilite;
 import com.Sporthub.Sporthub_Backend.Disponibilite.Dto.DisponibiliteRequest;
 import com.Sporthub.Sporthub_Backend.Disponibilite.Dto.DisponibiliteCoachRequest;
 import com.Sporthub.Sporthub_Backend.Disponibilite.Dto.DisponibiliteResponse;
@@ -122,6 +123,19 @@ public class DisponibiliteController {
 
         return ResponseEntity.ok(
                 disponibiliteService.mesDisponibilitesCoach()
+        );
+    }
+
+    // ───────────────── CHANGER STATUT DISPONIBILITE ─────────────────
+
+    @PatchMapping("/{id}/statut")
+    @PreAuthorize("hasAnyRole('GESTIONNAIRE','ADMIN')")
+    public ResponseEntity<DisponibiliteResponse> changerStatut(
+            @PathVariable Long id,
+            @RequestParam StatutDisponibilite statut
+    ) {
+        return ResponseEntity.ok(
+                disponibiliteService.changerStatut(id, statut)
         );
     }
 }

@@ -214,8 +214,8 @@ public class DisponibiliteService {
         Disponibilite disponibilite =
                 disponibiliteRepository.findById(id)
                         .orElseThrow(() ->
-                                new RuntimeException(
-                                        "Disponibilité introuvable"
+                                new EntityNotFoundException(
+                                        "Disponibilite introuvable avec l'id : " + id
                                 )
                         );
 
