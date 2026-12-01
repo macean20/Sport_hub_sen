@@ -6,8 +6,6 @@ import java.time.LocalTime;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,6 +32,7 @@ import com.Sporthub.Sporthub_Backend.User.Repository.ClientRepository;
 import com.Sporthub.Sporthub_Backend.User.Repository.CoachRepository;
 import com.Sporthub.Sporthub_Backend.Shared.Exception.BusinessRuleException;
 import com.Sporthub.Sporthub_Backend.Shared.Exception.EntityNotFoundException;
+import com.Sporthub.Sporthub_Backend.Shared.Util.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -58,12 +57,7 @@ public class SeanceCoachService {
             SeanceCoachRequest request
     ) {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email = authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
 
         Client client =
                 clientRepository
@@ -275,12 +269,7 @@ public class SeanceCoachService {
 
     private Coach getCoachConnecte() {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email = authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
 
         return coachRepository
                 .findByEmail(email)
@@ -291,12 +280,7 @@ public class SeanceCoachService {
 
     public PageResponse<SeanceCoachResponse> mesSeances(int page, int size) {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email = authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
 
         Client client =
                 clientRepository

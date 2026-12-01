@@ -1,9 +1,8 @@
 package com.Sporthub.Sporthub_Backend.User.Service;
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import com.Sporthub.Sporthub_Backend.Shared.Util.SecurityUtils;
 import com.Sporthub.Sporthub_Backend.User.Data.Client;
 import com.Sporthub.Sporthub_Backend.User.Dto.ClientResponse;
 import com.Sporthub.Sporthub_Backend.User.Dto.ClientUpdateRequest;
@@ -42,13 +41,7 @@ public class ClientService {
 
     private Client getClientConnecte() {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email =
-                authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
 
         return clientRepository
                 .findByEmail(email)

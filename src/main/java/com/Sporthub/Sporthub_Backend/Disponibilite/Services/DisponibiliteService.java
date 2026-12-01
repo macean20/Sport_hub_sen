@@ -4,9 +4,9 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+
+import com.Sporthub.Sporthub_Backend.Shared.Util.SecurityUtils;
 
 import com.Sporthub.Sporthub_Backend.Disponibilite.Data.Disponibilite;
 import com.Sporthub.Sporthub_Backend.Disponibilite.Data.DisponibiliteCoach;
@@ -258,12 +258,7 @@ mesDisponibilitesCoach() {
 
 private Coach getCoachConnecte() {
 
-    Authentication authentication =
-            SecurityContextHolder
-                    .getContext()
-                    .getAuthentication();
-
-    String email = authentication.getName();
+    String email = SecurityUtils.getEmailConnecte();
 
     return coachRepository
             .findByEmail(email)

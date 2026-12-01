@@ -126,8 +126,11 @@ public class SecurityConfig {
                         "https://api.sporthubsn.com",
                         "https://admin.sporthubsn.com",
                         "https://sporthubsn.com",
+                        "https://sporthub-app.web.app",
+                        "https://sporthub-app.firebaseapp.com",
                         "http://localhost:3000",
-                        "http://localhost:5173"
+                        "http://localhost:5173",
+                        "http://localhost:8080"
                 )
         );
 

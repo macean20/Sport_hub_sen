@@ -6,11 +6,10 @@ import java.util.stream.Collectors;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.Sporthub.Sporthub_Backend.Shared.Util.GeoUtils;
+import com.Sporthub.Sporthub_Backend.Shared.Util.SecurityUtils;
 
 import com.Sporthub.Sporthub_Backend.Shared.Response.PageResponse;
 import com.Sporthub.Sporthub_Backend.User.Data.Coach;
@@ -128,12 +127,7 @@ public class CoachService {
 
     private Coach getCoachConnecte() {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email = authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
 
         return coachRepository
                 .findByEmailAndRole(

@@ -5,8 +5,7 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
+import com.Sporthub.Sporthub_Backend.Shared.Util.SecurityUtils;
 import org.springframework.stereotype.Service;
 
 import com.Sporthub.Sporthub_Backend.Evaluation.DTO.EvaluationRequest;
@@ -277,13 +276,7 @@ public class EvaluationService {
 
     private Client getClientConnecte() {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email =
-                authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
 
         return clientRepository
                 .findByEmail(email)

@@ -1,33 +1,71 @@
-name: Continuous Integration
+name: CI
 
 on:
   push:
-    branches:
-      - dev
-
+    branches: [dev, main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
-
-  build:
-
+  build-and-test:
     runs-on: ubuntu-latest
 
-    steps:
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: sporthub_ci
+          POSTGRES_USER: sporthub
+          POSTGRES_PASSWORD: sporthub_ci_pass
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
+    steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+          cache: maven
 
       - name: Build
         run: mvn clean package -DskipTests
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/sporthub_ci
+          DB_USERNAME: sporthub
+          DB_PASSWORD: sporthub_ci_pass
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          JWT_EXPIRATION: 86400000
+          PAYDUNYA_MASTER_KEY: test
+          PAYDUNYA_PRIVATE_KEY: test
+          PAYDUNYA_PUBLIC_KEY: test
+          PAYDUNYA_TOKEN: test
+          PAYDUNYA_BASE_URL: https://app.paydunya.com/sandbox-api/v1
+          DDL_AUTO: update
+          SHOW_SQL: "false"
+          FLYWAY_ENABLED: "false"
 
       - name: Run Tests
         run: mvn test
+        env:
+          DB_URL: jdbc:postgresql://localhost:5432/sporthub_ci
+          DB_USERNAME: sporthub
+          DB_PASSWORD: sporthub_ci_pass
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          JWT_EXPIRATION: 86400000
+          PAYDUNYA_MASTER_KEY: test
+          PAYDUNYA_PRIVATE_KEY: test
+          PAYDUNYA_PUBLIC_KEY: test
+          PAYDUNYA_TOKEN: test
+          PAYDUNYA_BASE_URL: https://app.paydunya.com/sandbox-api/v1
+          DDL_AUTO: update
+          SHOW_SQL: "false"
+          FLYWAY_ENABLED: "false"

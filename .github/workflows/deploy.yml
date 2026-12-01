@@ -2,32 +2,49 @@ name: Deploy Production
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
-
   deploy:
-
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Deploy to VPS
         uses: appleboy/ssh-action@v1.0.3
-
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
-
           script: |
             cd /opt/sporthub/Sporthub-Backend
 
             git pull origin main
 
+            # Écrire les variables d'env depuis les secrets GitHub
+            cat > .env <<EOF
+            DB_URL=${{ secrets.DB_URL }}
+            DB_USERNAME=${{ secrets.DB_USERNAME }}
+            DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+            JWT_SECRET=${{ secrets.JWT_SECRET }}
+            JWT_EXPIRATION=86400000
+            SERVER_PORT=8080
+            DDL_AUTO=validate
+            SHOW_SQL=false
+            SPRING_PROFILES_ACTIVE=prod
+            FLYWAY_ENABLED=true
+            PAYDUNYA_MASTER_KEY=${{ secrets.PAYDUNYA_MASTER_KEY }}
+            PAYDUNYA_PRIVATE_KEY=${{ secrets.PAYDUNYA_PRIVATE_KEY }}
+            PAYDUNYA_PUBLIC_KEY=${{ secrets.PAYDUNYA_PUBLIC_KEY }}
+            PAYDUNYA_TOKEN=${{ secrets.PAYDUNYA_TOKEN }}
+            PAYDUNYA_BASE_URL=${{ secrets.PAYDUNYA_BASE_URL }}
+            CLOUDINARY_CLOUD_NAME=${{ secrets.CLOUDINARY_CLOUD_NAME }}
+            CLOUDINARY_API_KEY=${{ secrets.CLOUDINARY_API_KEY }}
+            CLOUDINARY_API_SECRET=${{ secrets.CLOUDINARY_API_SECRET }}
+            EOF
+
             docker compose down
-
             docker compose build --no-cache
-
             docker compose up -d

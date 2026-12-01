@@ -6,10 +6,9 @@ import java.time.LocalTime;
 
 import java.util.List;
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-
 import org.springframework.stereotype.Service;
+
+import com.Sporthub.Sporthub_Backend.Shared.Util.SecurityUtils;
 
 import com.Sporthub.Sporthub_Backend.Disponibilite.Data.Disponibilite;
 import com.Sporthub.Sporthub_Backend.Disponibilite.Repository.DisponibiliteRepository;
@@ -57,12 +56,7 @@ public class ReservationService {
             ReservationRequest request
     ) {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email = authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
         log.info("Demande de réservation : client={}, terrain={}, date={}", email, request.terrainId(), request.dateReservation());
 
         // ───────────────── CLIENT CONNECTE ─────────────────
@@ -221,12 +215,7 @@ public class ReservationService {
 
     public List<ReservationResponse> mesReservations() {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
-        String email = authentication.getName();
+        String email = SecurityUtils.getEmailConnecte();
 
         Client client =
                 clientRepository
@@ -281,14 +270,7 @@ public class ReservationService {
     //
     private GestionnaireTerrain getCurrentGestionnaire() {
 
-    Authentication authentication =
-
-            SecurityContextHolder
-                    .getContext()
-                    .getAuthentication();
-
-    String email =
-            authentication.getName();
+    String email = SecurityUtils.getEmailConnecte();
 
     return gestionnaireRepository
             .findByEmail(email)

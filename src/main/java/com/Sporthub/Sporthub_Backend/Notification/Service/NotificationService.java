@@ -4,9 +4,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Stream;
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+
+import com.Sporthub.Sporthub_Backend.Shared.Util.SecurityUtils;
 
 import com.Sporthub.Sporthub_Backend.Notification.Dto.NotificationResponse;
 import com.Sporthub.Sporthub_Backend.Reservation.Data.Reservation;
@@ -166,13 +166,8 @@ public class NotificationService {
 
     private User getUserConnecte() {
 
-        Authentication authentication =
-                SecurityContextHolder
-                        .getContext()
-                        .getAuthentication();
-
         return userRepository
-                .findByEmail(authentication.getName())
+                .findByEmail(SecurityUtils.getEmailConnecte())
                 .orElseThrow(() ->
                         new RuntimeException(
                                 "Utilisateur introuvable"
