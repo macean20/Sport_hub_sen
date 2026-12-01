@@ -137,6 +137,13 @@
             <artifactId>flyway-database-postgresql</artifactId>
         </dependency>
 
+        <!-- RATE LIMITING -->
+        <dependency>
+            <groupId>com.bucket4j</groupId>
+            <artifactId>bucket4j-core</artifactId>
+            <version>8.7.0</version>
+        </dependency>
+
         <!-- H2 (tests uniquement) -->
         <dependency>
             <groupId>com.h2database</groupId>
