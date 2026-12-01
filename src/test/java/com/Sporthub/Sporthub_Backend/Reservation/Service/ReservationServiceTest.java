@@ -13,6 +13,7 @@ import com.Sporthub.Sporthub_Backend.Terrain.Data.Terrain;
 import com.Sporthub.Sporthub_Backend.Terrain.Repository.TerrainRepository;
 import com.Sporthub.Sporthub_Backend.User.Data.Client;
 import com.Sporthub.Sporthub_Backend.User.Data.Enum.Role;
+import com.Sporthub.Sporthub_Backend.User.Data.GestionnaireTerrain;
 import com.Sporthub.Sporthub_Backend.User.Repository.ClientRepository;
 import com.Sporthub.Sporthub_Backend.User.Repository.GestionnaireTerrainRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -260,8 +261,15 @@ class ReservationServiceTest extends BaseServiceTest {
     @Test
     @DisplayName("accepter réservation → statut devient CONFIRMEE")
     void accepter_reservation_statutConfirmee() {
+        GestionnaireTerrain gestionnaire = GestionnaireTerrain.builder()
+                .email("gest@test.com").nom("Gest").prenom("Terrain").role(Role.GESTIONNAIRE).build();
+        gestionnaire.setId(10L);
+        terrain.setGestionnaire(gestionnaire);
+
         Reservation reservation = buildReservation();
+        mockSecurityContext("gest@test.com");
         when(reservationRepository.findById(1L)).thenReturn(Optional.of(reservation));
+        when(gestionnaireRepository.findByEmail("gest@test.com")).thenReturn(Optional.of(gestionnaire));
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(inv -> inv.getArgument(0));
 
         ReservationResponse response = reservationService.accepter(1L);
@@ -272,8 +280,15 @@ class ReservationServiceTest extends BaseServiceTest {
     @Test
     @DisplayName("refuser réservation → statut devient REFUSEE")
     void refuser_reservation_statutRefusee() {
+        GestionnaireTerrain gestionnaire = GestionnaireTerrain.builder()
+                .email("gest@test.com").nom("Gest").prenom("Terrain").role(Role.GESTIONNAIRE).build();
+        gestionnaire.setId(10L);
+        terrain.setGestionnaire(gestionnaire);
+
         Reservation reservation = buildReservation();
+        mockSecurityContext("gest@test.com");
         when(reservationRepository.findById(1L)).thenReturn(Optional.of(reservation));
+        when(gestionnaireRepository.findByEmail("gest@test.com")).thenReturn(Optional.of(gestionnaire));
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(inv -> inv.getArgument(0));
 
         ReservationResponse response = reservationService.refuser(1L);

@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import com.Sporthub.Sporthub_Backend.Disponibilite.Dto.DisponibiliteRequest;
 import com.Sporthub.Sporthub_Backend.Disponibilite.Dto.DisponibiliteResponse;
@@ -35,7 +36,7 @@ public class GestionTerrainController {
 
     @PostMapping("/terrains")
     public ResponseEntity<TerrainResponse> createTerrain(
-            @RequestBody TerrainRequest request
+            @RequestBody @Valid TerrainRequest request
     ) {
 
         return ResponseEntity.ok(
@@ -64,7 +65,7 @@ public class GestionTerrainController {
     @PutMapping("/terrains/{id}")
     public ResponseEntity<TerrainResponse> updateTerrain(
             @PathVariable Long id,
-            @RequestBody TerrainRequest request
+            @RequestBody @Valid TerrainRequest request
     ) {
 
         return ResponseEntity.ok(
@@ -86,7 +87,7 @@ public class GestionTerrainController {
 
     @PostMapping("/disponibilites")
     public ResponseEntity<DisponibiliteResponse> ajouterDisponibilite(
-            @RequestBody DisponibiliteRequest request
+            @RequestBody @Valid DisponibiliteRequest request
     ) {
 
         return ResponseEntity.ok(

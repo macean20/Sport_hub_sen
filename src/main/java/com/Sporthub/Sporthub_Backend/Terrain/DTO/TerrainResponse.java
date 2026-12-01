@@ -38,7 +38,5 @@ public class TerrainResponse {
 
     private String gestionnaireNom;
 
-    private String gestionnaireEmail;
-
     private double noteMoyenne;
 }

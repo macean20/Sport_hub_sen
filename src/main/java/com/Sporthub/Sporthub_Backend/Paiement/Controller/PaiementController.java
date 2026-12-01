@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import com.Sporthub.Sporthub_Backend.Paiement.Dto.PaiementRequest;
 import com.Sporthub.Sporthub_Backend.Paiement.Dto.PaiementResponse;
@@ -24,11 +24,11 @@ public class PaiementController {
     // ───────────────── PAYER ─────────────────
 
     @PostMapping
-
+    @PreAuthorize("hasAnyRole('CLIENT','COACH')")
     public ResponseEntity<PaiementResponse>
     payer(
 
-            @RequestBody
+            @RequestBody @Valid
             PaiementRequest request
     ) {
 
@@ -38,10 +38,10 @@ public class PaiementController {
         );
     }
 
-    // ───────────────── MOCK SUCCESS ─────────────────
+    // ───────────────── CALLBACK PAYDUNYA (webhook) ─────────────────
 
     @PutMapping("/success/{transactionId}")
-
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<String>
     success(
 
@@ -57,9 +57,10 @@ public class PaiementController {
         );
     }
 
-    // ───────────────── PAIEMENTS DU GESTIONNAIRE CONNECTE ─────────────────
+    // ───────────────── SIMULATION DEV (admin uniquement) ─────────────────
 
     @PutMapping("/simulate/success/{transactionId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PaiementResponse>
     simulateSuccess(
 
@@ -76,6 +77,7 @@ public class PaiementController {
     }
 
     @PutMapping("/simulate/fail/{transactionId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<PaiementResponse>
     simulateFail(
 

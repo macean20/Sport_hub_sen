@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import com.Sporthub.Sporthub_Backend.Reservation.DTO.ReservationRequest;
 import com.Sporthub.Sporthub_Backend.Reservation.DTO.ReservationResponse;
@@ -30,7 +31,7 @@ public class ReservationController {
 
     public ResponseEntity<ReservationResponse> reserver(
 
-            @RequestBody
+            @RequestBody @Valid
             ReservationRequest request
     ) {
 

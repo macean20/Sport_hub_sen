@@ -4,7 +4,9 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import com.Sporthub.Sporthub_Backend.Evaluation.Data.Enum.CritereEvaluation;
 import com.Sporthub.Sporthub_Backend.Evaluation.DTO.EvaluationRequest;
@@ -30,7 +32,7 @@ public class EvaluationController {
     public ResponseEntity<EvaluationResponse>
     creerEvaluation(
 
-            @RequestBody
+            @RequestBody @Valid
             EvaluationRequest request
     ) {
 

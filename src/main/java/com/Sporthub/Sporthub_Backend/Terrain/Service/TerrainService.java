@@ -409,12 +409,6 @@ public class TerrainService {
                                 : null
                 )
 
-                .gestionnaireEmail(
-                        terrain.getGestionnaire() != null
-                                ? terrain.getGestionnaire().getEmail()
-                                : null
-                )
-
                 .noteMoyenne(
                         terrain.getNoteMoyenne()
                 )

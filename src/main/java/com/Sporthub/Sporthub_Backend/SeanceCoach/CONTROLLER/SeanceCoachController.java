@@ -5,8 +5,8 @@ import java.time.LocalTime;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import com.Sporthub.Sporthub_Backend.SeanceCoach.Dto.SeanceCoachRequest;
 import com.Sporthub.Sporthub_Backend.SeanceCoach.Dto.SeanceCoachResponse;
@@ -30,7 +30,7 @@ public class SeanceCoachController {
     public ResponseEntity<SeanceCoachResponse>
     reserver(
 
-            @RequestBody
+            @RequestBody @Valid
             SeanceCoachRequest request
     ) {
 

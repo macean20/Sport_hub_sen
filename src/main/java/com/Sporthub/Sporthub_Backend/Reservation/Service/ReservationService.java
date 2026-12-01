@@ -30,6 +30,7 @@ import com.Sporthub.Sporthub_Backend.User.Data.GestionnaireTerrain;
 import com.Sporthub.Sporthub_Backend.User.Repository.GestionnaireTerrainRepository;
 import com.Sporthub.Sporthub_Backend.Shared.Exception.BusinessRuleException;
 import com.Sporthub.Sporthub_Backend.Shared.Exception.EntityNotFoundException;
+import com.Sporthub.Sporthub_Backend.Shared.Exception.ForbiddenOperationException;
 
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -243,6 +244,11 @@ public class ReservationService {
                         .findById(reservationId)
                         .orElseThrow(() -> new EntityNotFoundException("Réservation introuvable"));
 
+        GestionnaireTerrain gestionnaire = getCurrentGestionnaire();
+        if (!reservation.getTerrain().getGestionnaire().getId().equals(gestionnaire.getId())) {
+            throw new ForbiddenOperationException("Vous ne pouvez gérer que les réservations de vos propres terrains");
+        }
+
         reservation.setStatut(
                 StatutReservation.CONFIRMEE
         );
@@ -258,6 +264,11 @@ public class ReservationService {
                 reservationRepository
                         .findById(reservationId)
                         .orElseThrow(() -> new EntityNotFoundException("Réservation introuvable"));
+
+        GestionnaireTerrain gestionnaire = getCurrentGestionnaire();
+        if (!reservation.getTerrain().getGestionnaire().getId().equals(gestionnaire.getId())) {
+            throw new ForbiddenOperationException("Vous ne pouvez gérer que les réservations de vos propres terrains");
+        }
 
         reservation.setStatut(
                 StatutReservation.REFUSEE
