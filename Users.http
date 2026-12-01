@@ -1,0 +1,657 @@
+### ============================================================
+###  SPORTHUB — TESTS HTTP COMPLETS
+###  Outil : IntelliJ HTTP Client / VS Code REST Client
+###
+###  UTILISATION :
+###  1. Lancer le backend (port 8080)
+###  2. Exécuter "LOGIN CLIENT" → copier le token dans @clientToken
+###     Exécuter "LOGIN COACH"  → copier le token dans @coachToken
+###     Exécuter "LOGIN GESTIONNAIRE" → copier dans @gestionnaireToken
+###     Exécuter "LOGIN ADMIN" → copier dans @adminToken
+###  3. Tester les autres requêtes
+### ============================================================
+
+@baseUrl = http://localhost:8080
+
+# ─── TOKENS (à mettre à jour après chaque login) ─────────────
+@clientToken       = REMPLACER_PAR_TOKEN_CLIENT
+@coachToken        = REMPLACER_PAR_TOKEN_COACH
+@gestionnaireToken = REMPLACER_PAR_TOKEN_GESTIONNAIRE
+@adminToken        = REMPLACER_PAR_TOKEN_ADMIN
+
+# ─── IDs fréquemment utilisés (à adapter selon ta BD) ────────
+@terrainId       = 1
+@disponibiliteId = 1
+@reservationId   = 1
+@seanceId        = 1
+@paiementTxId    = REMPLACER_PAR_TRANSACTION_ID
+@coachId         = 2
+@clientId        = 1
+@gestionnaireId  = 3
+
+
+###############################################################
+# 1. AUTHENTIFICATION
+###############################################################
+
+### INSCRIPTION CLIENT
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nom": "Dupont",
+  "prenom": "Jean",
+  "email": "client@sporthub.com",
+  "motDePasse": "Client123@",
+  "telephone": "0612345678",
+  "role": "CLIENT",
+  "adresse": "10 rue de la Paix",
+  "ville": "Paris"
+}
+
+###
+
+### INSCRIPTION COACH
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nom": "Mbaye",
+  "prenom": "Sekou",
+  "email": "coach@sporthub.com",
+  "motDePasse": "Coach123@",
+  "telephone": "0687654321",
+  "role": "COACH",
+  "description": "Coach fitness et cardio",
+  "experience": "5 ans",
+  "tarif": 60.0,
+  "adresseSalle": "Salle Paris 8ème",
+  "imageUrl": "https://example.com/coach.jpg"
+}
+
+###
+
+### INSCRIPTION GESTIONNAIRE
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "nom": "Leroy",
+  "prenom": "Paul",
+  "email": "gestionnaire@sporthub.com",
+  "motDePasse": "Gest123@",
+  "telephone": "0699887766",
+  "role": "GESTIONNAIRE"
+}
+
+###
+
+### LOGIN CLIENT
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "client@sporthub.com",
+  "motDePasse": "Client123@"
+}
+
+###
+
+### LOGIN COACH
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "coach@sporthub.com",
+  "motDePasse": "Coach123@"
+}
+
+###
+
+### LOGIN GESTIONNAIRE
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "gestionnaire@sporthub.com",
+  "motDePasse": "Gest123@"
+}
+
+###
+
+### LOGIN ADMIN
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@sporthub.com",
+  "motDePasse": "Admin123@"
+}
+
+###
+
+
+###############################################################
+# 2. TERRAINS (lecture publique)
+###############################################################
+
+### TOUS LES TERRAINS (paginé)
+GET {{baseUrl}}/api/terrains?page=0&size=10
+
+###
+
+### TERRAIN PAR ID
+GET {{baseUrl}}/api/terrains/{{terrainId}}
+
+###
+
+### FILTRER PAR LOCALISATION
+GET {{baseUrl}}/api/terrains/localisation?ville=Paris
+
+###
+
+### FILTRER PAR TYPE
+GET {{baseUrl}}/api/terrains/type?type=FOOT
+
+###
+
+### FILTRER PAR TYPE TENNIS
+GET {{baseUrl}}/api/terrains/type?type=TENNIS
+
+###
+
+### FILTRER PAR TYPE BASKET
+GET {{baseUrl}}/api/terrains/type?type=BASKET
+
+###
+
+### FILTRER PAR PRIX MAX
+GET {{baseUrl}}/api/terrains/prix?prix=60
+
+###
+
+
+###############################################################
+# 3. GESTION TERRAIN (réservé au GESTIONNAIRE)
+###############################################################
+
+### CRÉER UN TERRAIN
+POST {{baseUrl}}/api/gestionnaire/terrains
+Authorization: Bearer {{gestionnaireToken}}
+Content-Type: application/json
+
+{
+  "nom": "Terrain Alpha",
+  "localisation": "Paris 15ème",
+  "type": "FOOT",
+  "prixHeure": 50.0,
+  "description": "Grand terrain de football en gazon synthétique",
+  "imageUrl": "https://example.com/terrain.jpg"
+}
+
+###
+
+### MES TERRAINS (gestionnaire connecté)
+GET {{baseUrl}}/api/gestionnaire/terrains
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
+### MODIFIER UN TERRAIN
+PUT {{baseUrl}}/api/gestionnaire/terrains/{{terrainId}}
+Authorization: Bearer {{gestionnaireToken}}
+Content-Type: application/json
+
+{
+  "nom": "Terrain Alpha (rénové)",
+  "localisation": "Paris 15ème",
+  "type": "FOOT",
+  "prixHeure": 55.0,
+  "description": "Terrain rénové avec vestiaires",
+  "imageUrl": "https://example.com/terrain-v2.jpg"
+}
+
+###
+
+### SUPPRIMER UN TERRAIN
+DELETE {{baseUrl}}/api/gestionnaire/terrains/{{terrainId}}
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
+
+###############################################################
+# 4. DISPONIBILITÉS TERRAIN
+###############################################################
+
+### CRÉER DISPONIBILITÉ (gestionnaire)
+POST {{baseUrl}}/api/gestionnaire/disponibilites
+Authorization: Bearer {{gestionnaireToken}}
+Content-Type: application/json
+
+{
+  "terrainId": 1,
+  "jourSemaine": "MONDAY",
+  "heureDebut": "08:00",
+  "heureFin": "22:00",
+  "dateDebut": "2025-09-01",
+  "dateFin": "2025-12-31",
+  "statut": "DISPONIBLE"
+}
+
+###
+
+### DISPONIBILITÉS D'UN TERRAIN
+GET {{baseUrl}}/api/disponibilites/terrain/{{terrainId}}
+
+###
+
+### CRÉNEAUX ENCORE DISPONIBLES D'UN TERRAIN
+GET {{baseUrl}}/api/disponibilites/terrain/{{terrainId}}/disponibles
+
+###
+
+
+###############################################################
+# 5. RÉSERVATIONS TERRAIN
+###############################################################
+
+### VÉRIFIER DISPONIBILITÉ AVANT RÉSERVATION
+GET {{baseUrl}}/api/reservations/check?terrainId=1&date=2025-09-08&heureDebut=10:00&heureFin=12:00
+
+###
+
+### CRÉER UNE RÉSERVATION (client)
+POST {{baseUrl}}/api/reservations
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "terrainId": 1,
+  "dateReservation": "2025-09-08",
+  "heureDebut": "10:00",
+  "heureFin": "12:00"
+}
+
+###
+
+### MES RÉSERVATIONS (client connecté)
+GET {{baseUrl}}/api/reservations/me
+Authorization: Bearer {{clientToken}}
+
+###
+
+### ACCEPTER UNE RÉSERVATION (gestionnaire)
+PUT {{baseUrl}}/api/gestionnaire/reservations/{{reservationId}}/accepter
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
+### REFUSER UNE RÉSERVATION (gestionnaire)
+PUT {{baseUrl}}/api/gestionnaire/reservations/{{reservationId}}/refuser
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
+### MES RÉSERVATIONS À TRAITER (gestionnaire)
+GET {{baseUrl}}/api/gestionnaire/reservations
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
+
+###############################################################
+# 6. COACHS
+###############################################################
+
+### TOUS LES COACHS
+GET {{baseUrl}}/api/coachs
+
+###
+
+### COACH PAR ID
+GET {{baseUrl}}/api/coachs/{{coachId}}
+
+###
+
+
+###############################################################
+# 7. DISPONIBILITÉS COACH
+###############################################################
+
+### CRÉER DISPONIBILITÉ COACH (coach connecté)
+POST {{baseUrl}}/api/disponibilites/coach/me
+Authorization: Bearer {{coachToken}}
+Content-Type: application/json
+
+{
+  "jourSemaine": "TUESDAY",
+  "heureDebut": "09:00",
+  "heureFin": "18:00",
+  "dateDebut": "2025-09-01",
+  "dateFin": "2025-12-31",
+  "statut": "DISPONIBLE"
+}
+
+###
+
+### MES DISPONIBILITÉS (coach connecté)
+GET {{baseUrl}}/api/disponibilites/coach/me
+Authorization: Bearer {{coachToken}}
+
+###
+
+### DISPONIBILITÉS D'UN COACH (public)
+GET {{baseUrl}}/api/disponibilites/coach/{{coachId}}
+
+###
+
+
+###############################################################
+# 8. SÉANCES COACH
+###############################################################
+
+### VÉRIFIER DISPONIBILITÉ COACH AVANT RÉSERVATION
+GET {{baseUrl}}/api/seances/check?coachId=2&date=2025-09-09&heureDebut=10:00&heureFin=11:00
+
+###
+
+### RÉSERVER UNE SÉANCE COACH (client)
+POST {{baseUrl}}/api/seances
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "coachId": 2,
+  "dateSeance": "2025-09-09",
+  "heureDebut": "10:00",
+  "heureFin": "11:00"
+}
+
+###
+
+### MES SÉANCES (client connecté)
+GET {{baseUrl}}/api/seances/me?page=0&size=10
+Authorization: Bearer {{clientToken}}
+
+###
+
+### MES SÉANCES À TRAITER (coach connecté)
+GET {{baseUrl}}/api/seances/coach/me?page=0&size=10
+Authorization: Bearer {{coachToken}}
+
+###
+
+### ACCEPTER UNE SÉANCE (coach)
+PUT {{baseUrl}}/api/seances/{{seanceId}}/accepter
+Authorization: Bearer {{coachToken}}
+
+###
+
+### REFUSER UNE SÉANCE (coach)
+PUT {{baseUrl}}/api/seances/{{seanceId}}/refuser
+Authorization: Bearer {{coachToken}}
+
+###
+
+
+###############################################################
+# 9. PAIEMENTS
+###############################################################
+
+### PAYER UNE RÉSERVATION
+POST {{baseUrl}}/api/paiements
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "reservationId": 1,
+  "methode": "WAVE"
+}
+
+###
+
+### PAYER UNE SÉANCE COACH
+POST {{baseUrl}}/api/paiements
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "seanceCoachId": 1,
+  "methode": "ORANGE_MONEY"
+}
+
+###
+
+### SIMULER PAIEMENT SUCCÈS (dev uniquement)
+PUT {{baseUrl}}/api/paiements/simulate/success/{{paiementTxId}}
+
+###
+
+### SIMULER PAIEMENT ÉCHEC (dev uniquement)
+PUT {{baseUrl}}/api/paiements/simulate/fail/{{paiementTxId}}
+
+###
+
+### MES PAIEMENTS (gestionnaire)
+GET {{baseUrl}}/api/paiements/gestionnaire/me
+Authorization: Bearer {{gestionnaireToken}}
+
+###
+
+### MES PAIEMENTS (coach)
+GET {{baseUrl}}/api/paiements/coach/me
+Authorization: Bearer {{coachToken}}
+
+###
+
+
+###############################################################
+# 10. ÉVALUATIONS
+###############################################################
+
+### CRITÈRES D'ÉVALUATION DISPONIBLES
+GET {{baseUrl}}/api/evaluations/criteres
+
+###
+
+### ÉVALUER UNE RÉSERVATION (terrain)
+POST {{baseUrl}}/api/evaluations
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "note": 4,
+  "criteres": ["PROPRETE", "EQUIPEMENT", "RAPPORT_QUALITE_PRIX"],
+  "reservationId": 1
+}
+
+###
+
+### ÉVALUER UNE SÉANCE COACH
+POST {{baseUrl}}/api/evaluations
+Authorization: Bearer {{clientToken}}
+Content-Type: application/json
+
+{
+  "note": 5,
+  "criteres": ["PROFESSIONNALISME", "PONCTUALITE", "COMMUNICATION"],
+  "seanceCoachId": 1
+}
+
+###
+
+### ÉVALUATIONS D'UN TERRAIN
+GET {{baseUrl}}/api/evaluations/terrain/{{terrainId}}
+
+###
+
+### ÉVALUATIONS D'UN COACH
+GET {{baseUrl}}/api/evaluations/coach/{{coachId}}
+
+###
+
+
+###############################################################
+# 11. ADMINISTRATION
+###############################################################
+
+### TABLEAU DE BORD ADMIN
+GET {{baseUrl}}/api/admin/dashboard
+Authorization: Bearer {{adminToken}}
+
+###
+
+### TOUS LES UTILISATEURS (paginé)
+GET {{baseUrl}}/api/admin/users?page=0&size=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+### UTILISATEUR PAR ID
+GET {{baseUrl}}/api/admin/users/{{clientId}}
+Authorization: Bearer {{adminToken}}
+
+###
+
+### RECHERCHER UN UTILISATEUR
+GET {{baseUrl}}/api/admin/users/search?keyword=dupont
+Authorization: Bearer {{adminToken}}
+
+###
+
+### ACTIVER UN UTILISATEUR
+PUT {{baseUrl}}/api/admin/users/{{clientId}}/activate
+Authorization: Bearer {{adminToken}}
+
+###
+
+### DÉSACTIVER UN UTILISATEUR
+PUT {{baseUrl}}/api/admin/users/{{clientId}}/deactivate
+Authorization: Bearer {{adminToken}}
+
+###
+
+### CHANGER LE RÔLE D'UN UTILISATEUR
+PUT {{baseUrl}}/api/admin/users/{{clientId}}/role?role=COACH
+Authorization: Bearer {{adminToken}}
+
+###
+
+### SUPPRIMER UN UTILISATEUR
+DELETE {{baseUrl}}/api/admin/users/{{clientId}}
+Authorization: Bearer {{adminToken}}
+
+###
+
+### TOUS LES GESTIONNAIRES
+GET {{baseUrl}}/api/admin/gestionnaires
+Authorization: Bearer {{adminToken}}
+
+###
+
+### VALIDER UN GESTIONNAIRE
+PUT {{baseUrl}}/api/admin/gestionnaires/{{gestionnaireId}}/valider
+Authorization: Bearer {{adminToken}}
+
+###
+
+### TERRAINS D'UN GESTIONNAIRE
+GET {{baseUrl}}/api/admin/gestionnaires/{{gestionnaireId}}/terrains
+Authorization: Bearer {{adminToken}}
+
+###
+
+### SUPPRIMER UN GESTIONNAIRE
+DELETE {{baseUrl}}/api/admin/gestionnaires/{{gestionnaireId}}
+Authorization: Bearer {{adminToken}}
+
+###
+
+### TOUTES LES RÉSERVATIONS (admin)
+GET {{baseUrl}}/api/admin/reservations?page=0&size=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+### TOUTES LES SÉANCES (admin)
+GET {{baseUrl}}/api/admin/seances?page=0&size=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+### TOUS LES PAIEMENTS (admin)
+GET {{baseUrl}}/api/admin/paiements?page=0&size=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+### TOUTES LES ÉVALUATIONS (admin)
+GET {{baseUrl}}/api/admin/evaluations?page=0&size=10
+Authorization: Bearer {{adminToken}}
+
+###
+
+
+###############################################################
+# 12. TESTS DE SÉCURITÉ
+###############################################################
+
+### ENDPOINT PROTÉGÉ SANS TOKEN → 401
+GET {{baseUrl}}/api/admin/dashboard
+
+###
+
+### TOKEN INVALIDE → 403
+GET {{baseUrl}}/api/admin/dashboard
+Authorization: Bearer token.invalide.ici
+
+###
+
+### CLIENT TENTE D'ACCÉDER À L'ADMIN → 403
+GET {{baseUrl}}/api/admin/dashboard
+Authorization: Bearer {{clientToken}}
+
+###
+
+### CLIENT TENTE D'ACCEPTER UNE RÉSERVATION → 403
+PUT {{baseUrl}}/api/gestionnaire/reservations/1/accepter
+Authorization: Bearer {{clientToken}}
+
+###
+
+### COACH TENTE DE CRÉER UN TERRAIN → 403
+POST {{baseUrl}}/api/gestionnaire/terrains
+Authorization: Bearer {{coachToken}}
+Content-Type: application/json
+
+{
+  "nom": "Terrain frauduleux",
+  "localisation": "Nulle part",
+  "type": "FOOT",
+  "prixHeure": 0
+}
+
+###
+
+
+###############################################################
+# 13. SANTÉ & MONITORING
+###############################################################
+
+### SANTÉ DE L'APPLICATION
+GET {{baseUrl}}/actuator/health
+
+###
+
+### MÉTRIQUES
+GET {{baseUrl}}/actuator/metrics
+
+###
+
+### SWAGGER UI
+GET {{baseUrl}}/swagger-ui/index.html
+
+###
+
+d

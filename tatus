@@ -1,0 +1,45 @@
+*   [33m982a32f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev[m[33m, [m[1;31morigin/dev[m[33m)[m Merge pull request #16 from fadillawani/Backpaiement-local
+[31m|[m[32m\[m  
+[31m|[m *   [33mf328881[m Merge branch 'dev' into Backpaiement-local
+[31m|[m [33m|[m[31m\[m  
+[31m|[m [33m|[m[31m/[m  
+[31m|[m[31m/[m[33m|[m   
+* [33m|[m   [33m0f13e4f[m Merge pull request #15 from fadillawani/Note
+[35m|[m[36m\[m [33m\[m  
+[35m|[m * [33m|[m [33m34aeca2[m[33m ([m[1;31morigin/Note[m[33m, [m[1;32mNote[m[33m)[m Fonctionnalité de notation
+[35m|[m[35m/[m [33m/[m  
+[35m|[m * [33m8993a86[m Implémentation du module paiement
+[35m|[m[35m/[m  
+* [33mbb43f2d[m Correction TerrainService
+*   [33mc02941f[m Merge pull request #14 from fadillawani/Paiement
+[1;31m|[m[1;32m\[m  
+[1;31m|[m *   [33md0941d0[m Merge branch 'dev' into Paiement
+[1;31m|[m [1;33m|[m[1;31m\[m  
+[1;31m|[m [1;33m|[m[1;31m/[m  
+[1;31m|[m[1;31m/[m[1;33m|[m   
+* [1;33m|[m   [33m4925904[m Merge pull request #12 from fadillawani/ReservationCoach
+[1;35m|[m[1;36m\[m [1;33m\[m  
+[1;35m|[m * [1;33m|[m [33m9b31828[m Pagination séances coach et liste coachs
+* [1;36m|[m [1;33m|[m   [33mb1fee50[m Merge pull request #8 from fadillawani/Reservationterrain
+[31m|[m[32m\[m [1;36m\[m [1;33m\[m  
+[31m|[m * [1;36m|[m [1;33m|[m [33m7e1e1a2[m Pagination des terrains et ajout des tests unitaires
+* [32m|[m [1;36m|[m [1;33m|[m   [33mfccedff[m Merge pull request #7 from fadillawani/ReservationCoach
+[33m|[m[1;36m\[m [32m\[m [1;36m\[m [1;33m\[m  
+[33m|[m [1;36m|[m [32m|[m[1;36m/[m [1;33m/[m  
+[33m|[m [1;36m|[m[1;36m/[m[32m|[m [1;33m|[m   
+* [1;36m|[m [32m|[m [1;33m|[m   [33m025e6c5[m Merge pull request #5 from fadillawani/ReservationCoach
+[35m|[m[36m\[m [1;36m\[m [32m\[m [1;33m\[m  
+* [36m\[m [1;36m\[m [32m\[m [1;33m\[m   [33mcefa52f[m Merge pull request #4 from fadillawani/ReservationCoach
+[1;31m|[m[1;32m\[m [36m\[m [1;36m\[m [32m\[m [1;33m\[m  
+* [1;32m\[m [36m\[m [1;36m\[m [32m\[m [1;33m\[m   [33m1aa1c0c[m Merge pull request #2 from fadillawani/Reservationterrain
+[1;33m|[m[32m\[m [1;32m\[m [36m\[m [1;36m\[m [32m\[m [1;33m\[m  
+[1;33m|[m [32m|[m [1;32m|[m[32m_[m[36m|[m[32m_[m[1;36m|[m[32m/[m [1;33m/[m  
+[1;33m|[m [32m|[m[32m/[m[1;32m|[m [36m|[m [1;36m|[m [1;33m|[m   
+* [32m|[m [1;32m|[m [36m|[m [1;36m|[m [1;33m|[m   [33mef908e0[m Merge pull request #1 from fadillawani/Auth
+[1;35m|[m[1;36m\[m [32m\[m [1;32m\[m [36m\[m [1;36m\[m [1;33m\[m  
+[1;35m|[m [1;36m|[m [32m|[m [1;32m|[m [36m|[m [1;36m|[m [1;33m|[m * [33m21c9cad[m[33m ([m[1;32mPaiement[m[33m)[m Correction TerrainService
+[1;35m|[m [1;36m|[m [32m|[m [1;32m|[m [36m|[m [1;36m|[m [1;33m|[m[1;33m/[m  
+[1;35m|[m [1;36m|[m [32m|[m [1;32m|[m [36m|[m [1;36m|[m * [33m56ce511[m[33m ([m[1;31morigin/Paiement[m[33m)[m Fonctionnalité de paiement
+[1;35m|[m [1;36m|[m [32m|[m [1;32m|[m [36m|[m [1;36m|[m[1;36m/[m  
+[1;35m|[m [1;36m|[m [32m|[m [1;32m|[m [36m|[m * [33ma90fea4[m[33m ([m[1;31morigin/ReservationCoach[m[33m, [m[1;32mReservationCoach[m[33m)[m reservation terrain corrigé
+[1;35m|[m [1;36m|[m [32m|[m [1;32m|[m [36m|[m[36m/[m  
